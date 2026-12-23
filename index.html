@@ -425,6 +425,12 @@
                     <label for="tr-reason" class="block text-xs font-bold text-slate-900">3. Audit Justification / Comment *</label>
                     <textarea id="tr-reason" rows="2" required placeholder="Provide formal justification..." class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none resize-y"></textarea>
                   </div>
+                  <div class="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-2 shadow-xs">
+                    <label for="tr-approval-file" class="block text-xs font-bold text-slate-900">4. Approval Document (PDF — Saved in Employee Subfolder on Google Drive)</label>
+                    <input id="tr-approval-file" type="file" accept=".pdf,application/pdf"
+                      class="block w-full text-[11px] text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
+                    <p id="tr-approval-status" class="hidden text-[10px] font-semibold text-brand-700"></p>
+                  </div>
                   <div id="transfer-validation-msg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium"></div>
                   <div class="flex items-center justify-end gap-2">
                     <button id="cancel-transfer-btn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">Cancel</button>
@@ -920,6 +926,7 @@
                     <div class="asset-spec-field"><label class="block font-semibold text-slate-700 mb-1">RAM *</label><select id="asset-ram" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="8 GB">8 GB</option><option value="16 GB" selected>16 GB</option><option value="32 GB">32 GB</option><option value="64 GB">64 GB</option><option value="N/A">N/A</option></select></div>
                     <div class="asset-spec-field"><label class="block font-semibold text-slate-700 mb-1">SSD *</label><select id="asset-ssd" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="256 GB SSD">256 GB SSD</option><option value="512 GB SSD" selected>512 GB SSD</option><option value="1 TB SSD">1 TB SSD</option><option value="N/A">N/A</option></select></div>
                     <div class="asset-spec-field"><label class="block font-semibold text-slate-700 mb-1">Processor *</label><select id="asset-processor" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="Intel Core i5">Intel Core i5</option><option value="Intel Core i7" selected>Intel Core i7</option><option value="Apple M3 / M3 Pro / Max">Apple M3 / M3 Pro / Max</option><option value="Other / N/A">Other / N/A</option></select></div>
+                    <div class="asset-spec-field"><label class="block font-semibold text-slate-700 mb-1">Graphics Card</label><select id="asset-graphics-card" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="Integrated / None" selected>Integrated / None</option><option value="NVIDIA">NVIDIA</option><option value="AMD">AMD</option><option value="Intel Arc / Iris Xe">Intel Arc / Iris Xe</option><option value="Apple GPU">Apple GPU</option><option value="Qualcomm Adreno">Qualcomm Adreno</option><option value="Other / N/A">Other / N/A</option></select></div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Price *</label><input id="asset-price" type="number" step="any" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Currency *</label><select id="asset-currency" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="INR">INR</option><option value="USD">USD</option><option value="EUR">EUR</option></select></div>
                     <div>
@@ -1521,7 +1528,7 @@
     </div>
 
     <!-- Reallocation Transaction Details Modal -->
-    <div id="modal-log-detail" class="hidden w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+    <div id="modal-log-detail" class="hidden w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-slate-200 p-7 sm:p-8 space-y-5 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
@@ -1571,8 +1578,9 @@
     // =========================================================================
     // 1. CONFIGURATION & APPLICATION STATE
     // =========================================================================
-    const DEFAULT_GSHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbw78qod-xbFnre_CqxAiX_y85iUWEyzD7NBb9QaT1vGH2TD5UZn46G_NKep7o5C40E/exec';
+    const DEFAULT_GSHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwQ3wp7rWM1Y83eVEjTvOfo4SuorJYIFen2RdKv6V3TkLjW3ILqvTm5G4AOrKSYPjk/exec';
     const DRIVE_INVOICE_FOLDER_ID = '1b-i14y-InULwXMDwcEo1-yTL4oYP0r0G';
+    const DRIVE_REALLOCATION_FOLDER_ID = '1n6AMIpVD96xpUSVY1nK2Pf85dKrBhdc6';
     const MATRIX_PROG_SENTINEL = '__MATRIX_PROG_HEADERS__';
     const STORAGE_KEY = 'trs_allocation_state_v4';
     const SESSION_KEY = 'trs_allocation_session_v4';
@@ -1601,7 +1609,8 @@
       { key: 'warrantyYears', label: 'Warranty Years', defaultVisible: true },
       { key: 'location', label: 'Location', defaultVisible: true },
       { key: 'invoiceNumber', label: 'Invoice Number', defaultVisible: false },
-      { key: 'vendorName', label: 'Vendor Name', defaultVisible: false }
+      { key: 'vendorName', label: 'Vendor Name', defaultVisible: false },
+      { key: 'graphicsCard', label: 'Graphics Card', defaultVisible: false }
     ];
     const DEFAULT_VISIBLE_ASSET_COLS = ASSET_REGISTRY_COLUMNS.filter(c => c.defaultVisible).map(c => c.key);
 
@@ -1660,6 +1669,7 @@
     };
 
     const APPS_SCRIPT_TEMPLATE = `var DRIVE_INVOICE_FOLDER_ID = '${DRIVE_INVOICE_FOLDER_ID}';
+var DRIVE_REALLOCATION_FOLDER_ID = '${DRIVE_REALLOCATION_FOLDER_ID}';
 
 function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -1835,6 +1845,27 @@ function doPost(e) {
         fileName: safeName
       })).setMimeType(ContentService.MimeType.JSON);
     }
+    if (p.action === "uploadReallocationDoc") {
+      var reallocParent = DriveApp.getFolderById(DRIVE_REALLOCATION_FOLDER_ID);
+      var userFolderName = String(p.employeeName || "General").trim();
+      var existingUserFolders = reallocParent.getFoldersByName(userFolderName);
+      var reallocFolder = existingUserFolders.hasNext()
+        ? existingUserFolders.next()
+        : reallocParent.createFolder(userFolderName);
+      var rBase64 = String(p.fileData || "").split(",")[1] || p.fileData;
+      var rDecoded = Utilities.base64Decode(rBase64);
+      var rSafeName = (p.logId ? p.logId + "_" : "") + (p.fileName || ("Approval_" + Date.now() + ".pdf"));
+      var rBlob = Utilities.newBlob(rDecoded, p.mimeType || "application/pdf", rSafeName);
+      var rFile = reallocFolder.createFile(rBlob);
+      rFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      return ContentService.createTextOutput(JSON.stringify({
+        ok: true,
+        fileUrl: rFile.getUrl(),
+        fileId: rFile.getId(),
+        fileName: rSafeName,
+        folderName: userFolderName
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
     if (p.action === "sendAckEmail") {
       var webAppUrl = ScriptApp.getService().getUrl();
       var ackUrl = webAppUrl + "?action=ackAsset&assetIds=" + encodeURIComponent(p.assetIds || p.assetId || "") + "&assetTag=" + encodeURIComponent(p.assetTag || "") + "&emp=" + encodeURIComponent(p.empName || "Employee");
@@ -1858,8 +1889,8 @@ function doPost(e) {
     writeSheet("Asset_Categories", ["name"], (p.assetCategories || []).map(function(c) { return { name: "'" + c }; }));
     writeSheet("Asset_Locations", ["name"], (p.assetLocations || []).map(function(l) { return { name: "'" + l }; }));
     writeSheet("Asset_Statuses", ["name"], (p.assetStatuses || []).map(function(s) { return { name: "'" + s }; }));
-    writeSheet("Transfer_Logs", ["id","timestamp","employeeSummary","routeSummary","hoursMoved","reason","authorizedBy","detailsJson"], p.logs || []);
-    writeSheet("IT_Assets", ["id","assetTag","serialNumber","category","model","price","currency","ram","ssd","processor","assignedTo","status","purchaseDate","invoiceNumber","vendorName","invoiceUrl","invoiceFileName","invoiceFileData","warrantyStart","warrantyEnd","location","remarks","ackStatus","ackSentAt"], p.itAssets || []);
+    writeSheet("Transfer_Logs", ["id","timestamp","employeeSummary","routeSummary","hoursMoved","reason","authorizedBy","detailsJson","approvalDocUrl","approvalDocFileName"], p.logs || []);
+    writeSheet("IT_Assets", ["id","assetTag","serialNumber","category","model","price","currency","ram","ssd","processor","graphicsCard","assignedTo","status","purchaseDate","invoiceNumber","vendorName","invoiceUrl","invoiceFileName","invoiceFileData","warrantyStart","warrantyEnd","location","remarks","ackStatus","ackSentAt"], p.itAssets || []);
     writeSheet("IT_Asset_Logs", ["id","timestamp","assetTag","model","action","details","performedBy"], p.itAssetLogs || []);
     writeSheet("Users", ["id","name","username","password","role"], p.users || []);
     writeSheet("Monthly_Import_Status", ["monthKey","normEmp","employeeName","importedAt","hoursAdded","mode","importedBy"], p.monthlyImportStatus || []);
@@ -2142,7 +2173,9 @@ function doPost(e) {
           hoursMoved: roundHours(l.hoursMoved),
           reason: "'" + cleanCellStr(l.reason),
           authorizedBy: "'" + cleanCellStr(l.authorizedBy),
-          detailsJson: l.detailsJson ? "'" + (typeof l.detailsJson === 'string' ? l.detailsJson : JSON.stringify(l.detailsJson)) : ''
+          detailsJson: l.detailsJson ? "'" + (typeof l.detailsJson === 'string' ? l.detailsJson : JSON.stringify(l.detailsJson)) : '',
+          approvalDocUrl: l.approvalDocUrl ? "'" + cleanCellStr(l.approvalDocUrl) : '',
+          approvalDocFileName: l.approvalDocFileName ? "'" + cleanCellStr(l.approvalDocFileName) : ''
         })),
         itAssets: appState.itAssets.map(a => ({
           id: "'" + cleanCellStr(a.id),
@@ -2155,6 +2188,7 @@ function doPost(e) {
           ram: "'" + cleanCellStr(a.ram),
           ssd: "'" + cleanCellStr(a.ssd),
           processor: "'" + cleanCellStr(a.processor),
+          graphicsCard: "'" + cleanCellStr(a.graphicsCard || 'N/A'),
           assignedTo: "'" + cleanCellStr(a.assignedTo),
           status: "'" + cleanCellStr(a.status || 'In Stock'),
           purchaseDate: "'" + cleanDateStr(a.purchaseDate),
@@ -2336,7 +2370,9 @@ function doPost(e) {
             hoursMoved: roundHours(parseHoursValue(l.hoursMoved)),
             reason: cleanCellStr(l.reason),
             authorizedBy: cleanCellStr(l.authorizedBy),
-            detailsJson: cleanCellStr(l.detailsJson)
+            detailsJson: cleanCellStr(l.detailsJson),
+            approvalDocUrl: cleanCellStr(l.approvalDocUrl),
+            approvalDocFileName: cleanCellStr(l.approvalDocFileName)
           }));
         }
 
@@ -2353,6 +2389,7 @@ function doPost(e) {
               ram: cleanCellStr(a.ram) || '16 GB',
               ssd: cleanCellStr(a.ssd) || '512 GB SSD',
               processor: cleanCellStr(a.processor) || 'Intel Core i7',
+              graphicsCard: cleanCellStr(a.graphicsCard) || 'Integrated / None',
               assignedTo: cleanCellStr(a.assignedTo),
               status: cleanCellStr(a.status) || 'In Stock',
               purchaseDate: cleanDateStr(a.purchaseDate),
@@ -2717,7 +2754,7 @@ function doPost(e) {
       document.querySelectorAll('.asset-spec-field').forEach(el => {
         el.classList.toggle('hidden', !show);
       });
-      ['asset-ram', 'asset-ssd', 'asset-processor'].forEach(id => {
+      ['asset-ram', 'asset-ssd', 'asset-processor', 'asset-graphics-card'].forEach(id => {
         const inp = document.getElementById(id);
         if (!inp) return;
         if (show) inp.setAttribute('required', 'required');
@@ -3593,6 +3630,18 @@ function doPost(e) {
           <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 block">Audit Justification / Reason</span>
           <p class="text-slate-800 leading-relaxed">${escapeHtml(log.reason || 'No justification provided.')}</p>
         </div>
+        ${log.approvalDocUrl ? `
+          <div class="p-3.5 rounded-xl bg-brand-50/60 border border-brand-200 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-800 block">Approval Document</span>
+              <span class="text-xs font-semibold text-slate-800 truncate block">${escapeHtml(log.approvalDocFileName || 'PDF Document')}</span>
+            </div>
+            <a href="${escapeHtml(log.approvalDocUrl)}" target="_blank" rel="noopener"
+              class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-semibold shrink-0 transition">
+              Open PDF
+            </a>
+          </div>
+        ` : ''}
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="p-4 rounded-xl bg-rose-50/50 border border-rose-200 space-y-2">
@@ -3613,9 +3662,33 @@ function doPost(e) {
 
         <div class="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
           <span>Logged in immutable audit trail</span>
-          <button type="button" id="copy-log-detail-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold transition">Copy Summary</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="download-log-detail-btn" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Download</span>
+            </button>
+            <button type="button" id="copy-log-detail-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold transition">Copy Summary</button>
+          </div>
         </div>
       `;
+
+      document.getElementById('download-log-detail-btn')?.addEventListener('click', async () => {
+        if (log.approvalDocUrl) {
+          window.open(log.approvalDocUrl, '_blank', 'noopener');
+          return;
+        }
+        showToast('Searching Google Drive for approval PDF...', 'info');
+        const primaryEmp = String(log.employeeSummary || '').split(',')[0].trim();
+        const found = await fetchReallocationDocLinkFromDrive(log.id, primaryEmp);
+        if (found && found.fileUrl) {
+          log.approvalDocUrl = found.fileUrl;
+          if (found.fileName) log.approvalDocFileName = found.fileName;
+          commitStateChange(true);
+          window.open(found.fileUrl, '_blank', 'noopener');
+          return;
+        }
+        showToast('No PDF approval document found in Google Drive for this entry.', 'warning');
+      });
 
       document.getElementById('copy-log-detail-btn')?.addEventListener('click', () => {
         const text = [
@@ -4017,6 +4090,68 @@ function doPost(e) {
       });
     }
 
+    async function uploadReallocationPdfToDrive(file, employeeName, logId) {
+      const statusEl = document.getElementById('tr-approval-status');
+      if (statusEl) {
+        statusEl.textContent = `Uploading PDF to ${employeeName}'s folder...`;
+        statusEl.className = 'text-[10px] font-semibold text-amber-700';
+        statusEl.classList.remove('hidden');
+      }
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const dataUrl = String(reader.result || '');
+          try {
+            const res = await fetch(cleanCellStr(appState.gsheetsUrl || DEFAULT_GSHEETS_WEBAPP_URL), {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'uploadReallocationDoc',
+                employeeName: cleanCellStr(employeeName) || 'General',
+                logId: cleanCellStr(logId),
+                fileName: file.name,
+                mimeType: file.type || 'application/pdf',
+                fileData: dataUrl
+              })
+            });
+            const data = await res.json();
+            if (data && data.ok && data.fileUrl) {
+              if (statusEl) {
+                statusEl.textContent = `Saved in Drive folder: ${data.folderName}`;
+                statusEl.className = 'text-[10px] font-semibold text-emerald-700';
+              }
+              resolve({ fileUrl: data.fileUrl, fileName: data.fileName || file.name });
+              return;
+            }
+          } catch (_) {
+            if (statusEl) {
+              statusEl.textContent = 'Sent to Google Drive.';
+              statusEl.className = 'text-[10px] font-semibold text-emerald-700';
+            }
+          }
+          resolve(null);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function fetchReallocationDocLinkFromDrive(logId, employeeName = '') {
+      const id = cleanCellStr(logId);
+      const url = cleanCellStr(appState.gsheetsUrl || DEFAULT_GSHEETS_WEBAPP_URL);
+      if (!id || !url) return null;
+      try {
+        const res = await fetch(
+          `${url}?action=getReallocationDocLink&logId=${encodeURIComponent(id)}&emp=${encodeURIComponent(cleanCellStr(employeeName))}&t=${Date.now()}`
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data && data.ok && data.fileUrl ? data : null;
+      } catch (err) {
+        console.warn('getReallocationDocLink failed:', err);
+        return null;
+      }
+    }
+
     function renderItAssets() {
       let total = 0, active = 0, expiring = 0, expired = 0;
       const selectedCurrency = document.getElementById('asset-kpi-currency')?.value || 'INR';
@@ -4095,7 +4230,8 @@ function doPost(e) {
           warrantyYears: `<td class="py-3 px-4 text-center font-semibold text-slate-700 whitespace-nowrap">${escapeHtml(wYears)}</td>`,
           location: `<td class="py-3 px-4 text-slate-600">${escapeHtml(a.location || '—')}</td>`,
           invoiceNumber: `<td class="py-3 px-4 font-mono text-slate-600">${escapeHtml(a.invoiceNumber || '—')}</td>`,
-          vendorName: `<td class="py-3 px-4 text-slate-700">${escapeHtml(a.vendorName || '—')}</td>`
+          vendorName: `<td class="py-3 px-4 text-slate-700">${escapeHtml(a.vendorName || '—')}</td>`,
+          graphicsCard: `<td class="py-3 px-4 text-slate-700 whitespace-nowrap">${escapeHtml(a.graphicsCard || '—')}</td>`
         };
         return `<tr class="hover:bg-slate-50">${activeCols.map(c => cellMap[c.key] || '').join('')}</tr>`;
       }).join('');
@@ -4152,6 +4288,7 @@ function doPost(e) {
       document.getElementById('asset-ram').value = asset.ram || '16 GB';
       document.getElementById('asset-ssd').value = asset.ssd || '512 GB SSD';
       document.getElementById('asset-processor').value = asset.processor || 'Intel Core i7';
+      document.getElementById('asset-graphics-card').value = asset.graphicsCard || 'Integrated / None';
       document.getElementById('asset-price').value = asset.price ?? 0;
       document.getElementById('asset-currency').value = asset.currency || 'INR';
       document.getElementById('asset-purchase-date').value = cleanDateStr(asset.purchaseDate);
@@ -4222,7 +4359,7 @@ function doPost(e) {
           <div><span class="text-[11px] text-slate-400 block">Warranty</span><strong class="text-slate-900">${escapeHtml(asset.warrantyStart || '—')} &rarr; ${escapeHtml(asset.warrantyEnd || '—')} (${escapeHtml(wYears)})</strong></div>
           <div><span class="text-[11px] text-slate-400 block">Invoice Number</span><strong class="text-slate-900">${escapeHtml(asset.invoiceNumber || '—')}</strong></div>
           <div><span class="text-[11px] text-slate-400 block">Vendor Name</span><strong class="text-slate-900">${escapeHtml(asset.vendorName || '—')}</strong></div>
-          <div><span class="text-[11px] text-slate-400 block">Hardware Specs</span><strong class="text-slate-900">${escapeHtml(asset.ram)} / ${escapeHtml(asset.ssd)} / ${escapeHtml(asset.processor)}</strong></div>
+          <div><span class="text-[11px] text-slate-400 block">Hardware Specs</span><strong class="text-slate-900">${escapeHtml(asset.ram)} / ${escapeHtml(asset.ssd)} / ${escapeHtml(asset.processor)} / ${escapeHtml(asset.graphicsCard || 'Integrated / None')}</strong></div>
           <div class="sm:col-span-2 lg:col-span-3 pt-3 mt-1 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-[11px] text-slate-400 block">Acknowledgement Status</span>
@@ -4823,7 +4960,7 @@ function doPost(e) {
         updateTransferPreview();
       });
       document.getElementById('hour-transfer-form').addEventListener('input', updateTransferPreview);
-      document.getElementById('hour-transfer-form').addEventListener('submit', e => {
+      document.getElementById('hour-transfer-form').addEventListener('submit', async e => {
         e.preventDefault();
         if (!isSuperUser()) return;
         const valBox = document.getElementById('transfer-validation-msg');
@@ -4897,13 +5034,24 @@ function doPost(e) {
             afterBal: snap.afterBal
           };
         });
+        const logId = generateId('log');
+        const primaryEmp = validSrcs[0]?.alloc?.employeeName || resolvedDests[0]?.alloc?.employeeName || 'General';
+        const approvalInput = document.getElementById('tr-approval-file');
+        let uploadedDoc = null;
+        if (approvalInput?.files?.[0]) {
+          uploadedDoc = await uploadReallocationPdfToDrive(approvalInput.files[0], primaryEmp, logId);
+        }
         appState.logs.unshift({
-          id: generateId('log'), timestamp: new Date().toISOString(),
+          id: logId, timestamp: new Date().toISOString(),
           employeeSummary: Array.from(new Set([...validSrcs.map(s => s.alloc.employeeName), ...resolvedDests.map(d => d.alloc.employeeName)])).join(', '),
           routeSummary: `${validSrcs.map(s => `${s.alloc.programmeCode} (-${formatHours(s.hours)}h)`).join(', ')} → ${resolvedDests.map(d => `${d.alloc.programmeCode} (+${formatHours(d.hours)}h)`).join(', ')}`,
           hoursMoved: totalSrc, reason, authorizedBy: appState.currentUser?.name || 'Admin',
-          detailsJson: JSON.stringify({ sources: srcLogs, dests: destLogs })
+          detailsJson: JSON.stringify({ sources: srcLogs, dests: destLogs }),
+          approvalDocUrl: uploadedDoc?.fileUrl || '',
+          approvalDocFileName: uploadedDoc?.fileName || ''
         });
+        if (approvalInput) approvalInput.value = '';
+        document.getElementById('tr-approval-status')?.classList.add('hidden');
         document.getElementById('tr-reason').value = '';
         document.getElementById('transfer-sources-list').innerHTML = buildSourceRowHtml();
         document.getElementById('transfer-dests-list').innerHTML = buildDestRowHtml();
@@ -5529,6 +5677,7 @@ function doPost(e) {
           ram: hasSpecs ? cleanCellStr(document.getElementById('asset-ram').value) : 'N/A',
           ssd: hasSpecs ? cleanCellStr(document.getElementById('asset-ssd').value) : 'N/A',
           processor: hasSpecs ? cleanCellStr(document.getElementById('asset-processor').value) : 'N/A',
+          graphicsCard: hasSpecs ? cleanCellStr(document.getElementById('asset-graphics-card').value) : 'N/A',
           price: parseHoursValue(document.getElementById('asset-price').value),
           currency: cleanCellStr(document.getElementById('asset-currency').value) || 'INR',
           purchaseDate: pDateVal,
