@@ -902,20 +902,36 @@
                 <div class="px-6 py-4 bg-slate-50 border-b border-slate-200"><h3 id="it-asset-form-title" class="text-sm font-bold text-slate-900">Add Asset</h3></div>
                 <form id="it-asset-form" class="p-6 space-y-5 text-xs">
                   <input id="asset-edit-id" type="hidden" />
+                  <input id="asset-invoice-url" type="hidden" />
+                  <input id="asset-invoice-file-name" type="hidden" />
+                  <input id="asset-invoice-file-data" type="hidden" />
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div><label class="block font-semibold text-slate-700 mb-1">Asset Tag *</label><input id="asset-tag" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+                    <div>
+                      <label class="block font-semibold text-slate-700 mb-1">Asset Tag *</label>
+                      <input id="asset-tag" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                      <p id="asset-tag-dup-error" class="hidden mt-1 text-[11px] font-semibold text-rose-600">Asset Tag already exists.</p>
+                    </div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Serial Number *</label><input id="asset-serial-number" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Category *</label><select id="asset-category" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></select></div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Model *</label><input id="asset-model" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Assigned To</label><select id="asset-assigned-to" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="">-- Unassigned --</option></select></div>
-                    <div><label class="block font-semibold text-slate-700 mb-1">Status *</label><select id="asset-status" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="In Use">In Use</option><option value="In Stock" selected>In Stock</option><option value="Under Repair">Under Repair</option><option value="Retired / Disposed">Retired / Disposed</option></select></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">Status *</label><select id="asset-status" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></select></div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Location *</label><select id="asset-location" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></select></div>
                     <div class="asset-spec-field"><label class="block font-semibold text-slate-700 mb-1">RAM *</label><select id="asset-ram" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="8 GB">8 GB</option><option value="16 GB" selected>16 GB</option><option value="32 GB">32 GB</option><option value="64 GB">64 GB</option><option value="N/A">N/A</option></select></div>
                     <div class="asset-spec-field"><label class="block font-semibold text-slate-700 mb-1">SSD *</label><select id="asset-ssd" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="256 GB SSD">256 GB SSD</option><option value="512 GB SSD" selected>512 GB SSD</option><option value="1 TB SSD">1 TB SSD</option><option value="N/A">N/A</option></select></div>
                     <div class="asset-spec-field"><label class="block font-semibold text-slate-700 mb-1">Processor *</label><select id="asset-processor" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="Intel Core i5">Intel Core i5</option><option value="Intel Core i7" selected>Intel Core i7</option><option value="Apple M3 / M3 Pro / Max">Apple M3 / M3 Pro / Max</option><option value="Other / N/A">Other / N/A</option></select></div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Price *</label><input id="asset-price" type="number" step="any" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Currency *</label><select id="asset-currency" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"><option value="INR">INR</option><option value="USD">USD</option><option value="EUR">EUR</option></select></div>
-                    <div><label class="block font-semibold text-slate-700 mb-1">Purchase Date *</label><input id="asset-purchase-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <label for="asset-purchase-date" class="block font-semibold text-slate-700">Purchase Date *</label>
+                        <label class="inline-flex items-center gap-1.5 text-[10px] font-medium text-slate-600 cursor-pointer select-none">
+                          <input id="asset-purchase-use-last" type="checkbox" checked class="w-3.5 h-3.5 rounded text-brand-600 focus:ring-brand-500" />
+                          <span>Use Last</span>
+                        </label>
+                      </div>
+                      <input id="asset-purchase-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+                    </div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Invoice Number</label><input id="asset-invoice-number" type="text" placeholder="e.g. INV-2026-0042" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Vendor Name</label><input id="asset-vendor-name" type="text" placeholder="e.g. Dell India Pvt. Ltd." class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
                     <div>
@@ -929,6 +945,38 @@
                       <input id="asset-warranty-start" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
                     </div>
                     <div><label class="block font-semibold text-slate-700 mb-1">Warranty End *</label><input id="asset-warranty-end" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+
+                    <!-- Invoice Storage (Google Drive Asset Tag Subfolder + Reuse Existing) -->
+                    <div class="sm:col-span-2 lg:col-span-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h4 class="text-xs font-bold text-slate-800">Invoice Storage (Google Drive)</h4>
+                          <p class="text-[10px] text-slate-500">Upload a new invoice (saved in an Asset Tag subfolder) or reuse an existing invoice from another asset</p>
+                        </div>
+                        <span id="asset-invoice-upload-status" class="hidden text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700"></span>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-700 mb-1">Reuse Existing Invoice</label>
+                          <select id="asset-reuse-invoice-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+                            <option value="">-- Select an existing invoice to reuse --</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-700 mb-1">Upload New Invoice (PDF / Image)</label>
+                          <input id="asset-invoice-file-input" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp"
+                            class="block w-full text-[11px] text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" />
+                        </div>
+                      </div>
+                      <div id="asset-invoice-current-bar" class="hidden flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <i data-lucide="file-text" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                          <span id="asset-invoice-current-label" class="text-[11px] font-semibold text-slate-800 truncate">No invoice attached</span>
+                        </div>
+                        <button id="asset-invoice-remove-btn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-[11px] font-semibold transition">Remove File</button>
+                      </div>
+                    </div>
+
                     <div class="sm:col-span-2 lg:col-span-3"><label class="block font-semibold text-slate-700 mb-1">Remarks</label><textarea id="asset-remarks" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea></div>
                   </div>
                   <div class="pt-4 border-t border-slate-200 flex justify-end gap-2">
@@ -1016,9 +1064,9 @@
             </div>
           </div>
 
-          <!-- Sub-panel H: Settings (Custom Categories, Locations & Visible Registry Columns) -->
+          <!-- Sub-panel H: Settings (Custom Categories, Locations, Statuses & Visible Registry Columns) -->
           <div id="admin-sub-settings" class="admin-sub-panel hidden space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
                 <div>
                   <h3 class="text-sm font-bold text-slate-900">IT Asset Categories</h3>
@@ -1054,6 +1102,24 @@
                 </div>
                 <div id="settings-loc-list" class="divide-y divide-slate-100 border border-slate-200/80 rounded-xl overflow-hidden max-h-96 overflow-y-auto custom-scrollbar"></div>
               </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">IT Asset Statuses</h3>
+                  <p class="text-xs text-slate-500">Create, rename, or remove custom asset statuses</p>
+                </div>
+                <form id="add-status-form" class="flex gap-2">
+                  <input id="new-status-input" type="text" required placeholder="e.g. Lost / Stolen"
+                    class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-600 outline-none" />
+                  <button type="submit" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shrink-0">+ Add</button>
+                </form>
+                <div class="relative">
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input id="settings-status-search" type="search" placeholder="Search statuses..."
+                    class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-600 outline-none" />
+                </div>
+                <div id="settings-status-list" class="divide-y divide-slate-100 border border-slate-200/80 rounded-xl overflow-hidden max-h-96 overflow-y-auto custom-scrollbar"></div>
+              </div>
             </div>
 
             <!-- IT Asset Registry Column Visibility Settings -->
@@ -1078,7 +1144,7 @@
   <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
 
     <!-- IT Asset Details Modal -->
-    <div id="modal-asset-detail" class="hidden w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 sm:p-7 space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar">
+    <div id="modal-asset-detail" class="hidden w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-slate-200 p-7 sm:p-8 space-y-5 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
@@ -1107,6 +1173,7 @@
           <span>Remove Asset</span>
         </button>
         <div class="flex flex-wrap items-center gap-2 ml-auto">
+          <div id="asset-detail-invoice-actions" class="flex flex-wrap items-center gap-2"></div>
           <button id="asset-detail-history-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
             <i data-lucide="history" class="w-3.5 h-3.5"></i>
             <span>History</span>
@@ -1184,7 +1251,7 @@
       </form>
     </div>
 
-    <!-- Rename Custom Category / Location Modal -->
+    <!-- Rename Custom Category / Location / Status Modal -->
     <div id="modal-edit-setting-item" class="hidden w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="edit-setting-modal-title" class="text-sm font-bold text-slate-900">Rename Item</h3>
@@ -1504,10 +1571,12 @@
     // =========================================================================
     // 1. CONFIGURATION & APPLICATION STATE
     // =========================================================================
-    const DEFAULT_GSHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzqz99qJRkiuDYgIpPEsWZSqTmT2aA5g89eMkjoM1V8kTW8zSxFVO2Irm8j2dxm88I/exec';
+    const DEFAULT_GSHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbw78qod-xbFnre_CqxAiX_y85iUWEyzD7NBb9QaT1vGH2TD5UZn46G_NKep7o5C40E/exec';
+    const DRIVE_INVOICE_FOLDER_ID = '1b-i14y-InULwXMDwcEo1-yTL4oYP0r0G';
     const MATRIX_PROG_SENTINEL = '__MATRIX_PROG_HEADERS__';
     const STORAGE_KEY = 'trs_allocation_state_v4';
     const SESSION_KEY = 'trs_allocation_session_v4';
+    const LAST_PURCHASE_DATE_KEY = 'trs_last_purchase_date';
     const LEDGER_PAGE_SIZE = 15;
     const GSHEETS_POLL_MS = 4000;
 
@@ -1516,6 +1585,7 @@
       'Mobile / Tablet', 'Docking Station / Accessory', 'Networking / Server', 'Printer / Scanner', 'Other'
     ];
     const DEFAULT_ASSET_LOCATIONS = ['New Delhi HQ', 'Mumbai Office', 'Remote'];
+    const DEFAULT_ASSET_STATUSES = ['In Use', 'In Stock', 'Under Repair', 'Retired / Disposed'];
 
     const ASSET_REGISTRY_COLUMNS = [
       { key: 'assetTag', label: 'Asset Tag', defaultVisible: true },
@@ -1557,8 +1627,10 @@
     let pendingProgrammes = new Map();
     let pendingAssetCategories = new Set();
     let pendingAssetLocations = new Set();
+    let pendingAssetStatuses = new Set();
     let deletedAssetCategories = new Set();
     let deletedAssetLocations = new Set();
+    let deletedAssetStatuses = new Set();
     let pendingAllocationUpdates = new Map();
     let pendingMonthlyStatusUpdates = new Map();
     let deletedMonthlyStatusKeys = new Set();
@@ -1580,14 +1652,35 @@
       itAssetLogs: [],
       assetCategories: [...DEFAULT_ASSET_CATEGORIES],
       assetLocations: [...DEFAULT_ASSET_LOCATIONS],
+      assetStatuses: [...DEFAULT_ASSET_STATUSES],
       assetVisibleColumns: [...DEFAULT_VISIBLE_ASSET_COLS],
       monthlyImportHistory: {},
       notifications: [],
       currentUser: null
     };
 
-    const APPS_SCRIPT_TEMPLATE = `function doGet(e) {
+    const APPS_SCRIPT_TEMPLATE = `var DRIVE_INVOICE_FOLDER_ID = '${DRIVE_INVOICE_FOLDER_ID}';
+
+function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (e && e.parameter && e.parameter.action === "getInvoiceLink" && e.parameter.assetTag) {
+    var parentFolder = DriveApp.getFolderById(DRIVE_INVOICE_FOLDER_ID);
+    var tagName = String(e.parameter.assetTag).trim();
+    var folders = parentFolder.getFoldersByName(tagName);
+    if (folders.hasNext()) {
+      var files = folders.next().getFiles();
+      if (files.hasNext()) {
+        var f = files.next();
+        return ContentService.createTextOutput(JSON.stringify({
+          ok: true,
+          fileUrl: f.getUrl(),
+          fileName: f.getName()
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "No invoice file found in Drive folder" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
   if (e && e.parameter && e.parameter.action === "ackAsset" && (e.parameter.assetIds || e.parameter.assetId)) {
     var sh = ss.getSheetByName("IT_Assets");
     var rawIds = e.parameter.assetIds || e.parameter.assetId || "";
@@ -1670,6 +1763,7 @@
   out.programmes = readSheet("Programmes").map(function(r) { return r.code; }).filter(Boolean);
   out.assetCategories = readSheet("Asset_Categories").map(function(r) { return r.name; }).filter(Boolean);
   out.assetLocations = readSheet("Asset_Locations").map(function(r) { return r.name; }).filter(Boolean);
+  out.assetStatuses = readSheet("Asset_Statuses").map(function(r) { return r.name; }).filter(Boolean);
   out.logs = readSheet("Transfer_Logs");
   out.itAssets = readSheet("IT_Assets");
   out.itAssetLogs = readSheet("IT_Asset_Logs");
@@ -1684,6 +1778,63 @@ function doPost(e) {
   try {
     var p = JSON.parse(e.postData.contents || "{}");
     var ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (p.action === "deleteAssetFolder") {
+      var parentFolder = DriveApp.getFolderById(DRIVE_INVOICE_FOLDER_ID);
+      var tagFolderName = String(p.assetTag || "").trim();
+      var trashedCount = 0;
+      if (tagFolderName) {
+        var matchingFolders = parentFolder.getFoldersByName(tagFolderName);
+        while (matchingFolders.hasNext()) {
+          matchingFolders.next().setTrashed(true);
+          trashedCount++;
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({
+        ok: true,
+        trashedCount: trashedCount
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+    if (p.action === "uploadInvoice") {
+      var parentFolder = DriveApp.getFolderById(DRIVE_INVOICE_FOLDER_ID);
+      var tagFolderName = String(p.assetTag || "").trim();
+      var targetFolder = parentFolder;
+      if (tagFolderName) {
+        var existingFolders = parentFolder.getFoldersByName(tagFolderName);
+        targetFolder = existingFolders.hasNext()
+          ? existingFolders.next()
+          : parentFolder.createFolder(tagFolderName);
+      }
+      var base64Data = String(p.fileData || "").split(",")[1] || p.fileData;
+      var decoded = Utilities.base64Decode(base64Data);
+      var safeName = (tagFolderName ? tagFolderName + "_" : "") + (p.fileName || ("Invoice_" + Date.now() + ".pdf"));
+      var blob = Utilities.newBlob(decoded, p.mimeType || "application/pdf", safeName);
+      var file = targetFolder.createFile(blob);
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      var fileUrl = file.getUrl();
+      if (p.assetId) {
+        var sh = ss.getSheetByName("IT_Assets");
+        if (sh && sh.getLastRow() >= 2) {
+          var vals = sh.getDataRange().getValues();
+          var headers = vals[0];
+          var idCol = headers.indexOf("id");
+          var urlCol = headers.indexOf("invoiceUrl");
+          var nameCol = headers.indexOf("invoiceFileName");
+          for (var i = 1; i < vals.length; i++) {
+            if (String(vals[i][idCol] || "").replace(/^'+/, "") === String(p.assetId)) {
+              if (urlCol !== -1) sh.getRange(i + 1, urlCol + 1).setValue("'" + fileUrl);
+              if (nameCol !== -1) sh.getRange(i + 1, nameCol + 1).setValue("'" + safeName);
+              break;
+            }
+          }
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({
+        ok: true,
+        fileUrl: fileUrl,
+        fileId: file.getId(),
+        fileName: safeName
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
     if (p.action === "sendAckEmail") {
       var webAppUrl = ScriptApp.getService().getUrl();
       var ackUrl = webAppUrl + "?action=ackAsset&assetIds=" + encodeURIComponent(p.assetIds || p.assetId || "") + "&assetTag=" + encodeURIComponent(p.assetTag || "") + "&emp=" + encodeURIComponent(p.empName || "Employee");
@@ -1706,8 +1857,9 @@ function doPost(e) {
     writeSheet("Programmes", ["code"], (p.programmes || []).map(function(c) { return { code: "'" + c }; }));
     writeSheet("Asset_Categories", ["name"], (p.assetCategories || []).map(function(c) { return { name: "'" + c }; }));
     writeSheet("Asset_Locations", ["name"], (p.assetLocations || []).map(function(l) { return { name: "'" + l }; }));
+    writeSheet("Asset_Statuses", ["name"], (p.assetStatuses || []).map(function(s) { return { name: "'" + s }; }));
     writeSheet("Transfer_Logs", ["id","timestamp","employeeSummary","routeSummary","hoursMoved","reason","authorizedBy","detailsJson"], p.logs || []);
-    writeSheet("IT_Assets", ["id","assetTag","serialNumber","category","model","price","currency","ram","ssd","processor","assignedTo","status","purchaseDate","invoiceNumber","vendorName","warrantyStart","warrantyEnd","location","remarks","ackStatus","ackSentAt"], p.itAssets || []);
+    writeSheet("IT_Assets", ["id","assetTag","serialNumber","category","model","price","currency","ram","ssd","processor","assignedTo","status","purchaseDate","invoiceNumber","vendorName","invoiceUrl","invoiceFileName","invoiceFileData","warrantyStart","warrantyEnd","location","remarks","ackStatus","ackSentAt"], p.itAssets || []);
     writeSheet("IT_Asset_Logs", ["id","timestamp","assetTag","model","action","details","performedBy"], p.itAssetLogs || []);
     writeSheet("Users", ["id","name","username","password","role"], p.users || []);
     writeSheet("Monthly_Import_Status", ["monthKey","normEmp","employeeName","importedAt","hoursAdded","mode","importedBy"], p.monthlyImportStatus || []);
@@ -1856,6 +2008,7 @@ function doPost(e) {
           itAssetLogs: appState.itAssetLogs,
           assetCategories: appState.assetCategories,
           assetLocations: appState.assetLocations,
+          assetStatuses: appState.assetStatuses,
           assetVisibleColumns: appState.assetVisibleColumns,
           monthlyImportHistory: appState.monthlyImportHistory,
           notifications: appState.notifications
@@ -1882,6 +2035,7 @@ function doPost(e) {
           if (Array.isArray(parsed.itAssetLogs)) appState.itAssetLogs = parsed.itAssetLogs;
           if (Array.isArray(parsed.assetCategories) && parsed.assetCategories.length) appState.assetCategories = parsed.assetCategories;
           if (Array.isArray(parsed.assetLocations) && parsed.assetLocations.length) appState.assetLocations = parsed.assetLocations;
+          if (Array.isArray(parsed.assetStatuses) && parsed.assetStatuses.length) appState.assetStatuses = parsed.assetStatuses;
           if (Array.isArray(parsed.assetVisibleColumns) && parsed.assetVisibleColumns.length) appState.assetVisibleColumns = parsed.assetVisibleColumns;
           if (parsed.monthlyImportHistory && typeof parsed.monthlyImportHistory === 'object') {
             appState.monthlyImportHistory = parsed.monthlyImportHistory;
@@ -1979,6 +2133,7 @@ function doPost(e) {
         programmes: getAllProgrammesSorted(),
         assetCategories: appState.assetCategories,
         assetLocations: appState.assetLocations,
+        assetStatuses: appState.assetStatuses,
         logs: appState.logs.map(l => ({
           id: "'" + cleanCellStr(l.id),
           timestamp: "'" + cleanCellStr(l.timestamp),
@@ -2005,6 +2160,9 @@ function doPost(e) {
           purchaseDate: "'" + cleanDateStr(a.purchaseDate),
           invoiceNumber: "'" + cleanCellStr(a.invoiceNumber || ''),
           vendorName: "'" + cleanCellStr(a.vendorName || ''),
+          invoiceUrl: "'" + cleanCellStr(a.invoiceUrl || ''),
+          invoiceFileName: "'" + cleanCellStr(a.invoiceFileName || ''),
+          invoiceFileData: a.invoiceFileData ? "'" + cleanCellStr(a.invoiceFileData) : '',
           warrantyStart: "'" + cleanDateStr(a.warrantyStart),
           warrantyEnd: "'" + cleanDateStr(a.warrantyEnd),
           location: "'" + cleanCellStr(a.location),
@@ -2068,6 +2226,7 @@ function doPost(e) {
         programmes: appState.programmes,
         assetCategories: appState.assetCategories,
         assetLocations: appState.assetLocations,
+        assetStatuses: appState.assetStatuses,
         logs: appState.logs,
         itAssets: appState.itAssets,
         itAssetLogs: appState.itAssetLogs,
@@ -2160,6 +2319,13 @@ function doPost(e) {
           pendingAssetLocations.forEach(l => { if (!deletedAssetLocations.has(l)) locSet.add(l); });
           appState.assetLocations = Array.from(locSet);
         }
+        if (Array.isArray(data.assetStatuses) && data.assetStatuses.length) {
+          const remoteStats = data.assetStatuses.map(cleanCellStr).filter(s => s && !deletedAssetStatuses.has(s));
+          const statSet = new Set(remoteStats);
+          remoteStats.forEach(s => pendingAssetStatuses.delete(s));
+          pendingAssetStatuses.forEach(s => { if (!deletedAssetStatuses.has(s)) statSet.add(s); });
+          appState.assetStatuses = Array.from(statSet);
+        }
 
         if (Array.isArray(data.logs)) {
           appState.logs = data.logs.map(l => ({
@@ -2192,6 +2358,9 @@ function doPost(e) {
               purchaseDate: cleanDateStr(a.purchaseDate),
               invoiceNumber: cleanCellStr(a.invoiceNumber),
               vendorName: cleanCellStr(a.vendorName),
+              invoiceUrl: cleanCellStr(a.invoiceUrl),
+              invoiceFileName: cleanCellStr(a.invoiceFileName),
+              invoiceFileData: cleanCellStr(a.invoiceFileData),
               warrantyStart: cleanDateStr(a.warrantyStart),
               warrantyEnd: cleanDateStr(a.warrantyEnd),
               location: cleanCellStr(a.location),
@@ -2322,6 +2491,7 @@ function doPost(e) {
           programmes: appState.programmes,
           assetCategories: appState.assetCategories,
           assetLocations: appState.assetLocations,
+          assetStatuses: appState.assetStatuses,
           logs: appState.logs,
           itAssets: appState.itAssets,
           itAssetLogs: appState.itAssetLogs,
@@ -2475,6 +2645,9 @@ function doPost(e) {
       const locs = Array.isArray(appState.assetLocations) && appState.assetLocations.length
         ? appState.assetLocations
         : [...DEFAULT_ASSET_LOCATIONS];
+      const statuses = Array.isArray(appState.assetStatuses) && appState.assetStatuses.length
+        ? appState.assetStatuses
+        : [...DEFAULT_ASSET_STATUSES];
 
       const fillRaw = (id, items, defaultLabel = null) => {
         const el = document.getElementById(id);
@@ -2488,7 +2661,49 @@ function doPost(e) {
       fillRaw('asset-filter-category', cats, 'All Categories');
       fillRaw('asset-category', cats, null);
       fillRaw('asset-location', locs, null);
+      fillRaw('asset-status', statuses, null);
+      populateReuseInvoiceDropdown();
       updateAssetSpecFieldsVisibility();
+    }
+
+    function populateReuseInvoiceDropdown(excludeAssetId = '') {
+      const sel = document.getElementById('asset-reuse-invoice-select');
+      if (!sel) return;
+      const seen = new Set();
+      const options = [];
+      (appState.itAssets || []).forEach(a => {
+        if (excludeAssetId && a.id === excludeAssetId) return;
+        const url = cleanCellStr(a.invoiceUrl);
+        const fData = cleanCellStr(a.invoiceFileData);
+        const fName = cleanCellStr(a.invoiceFileName);
+        if (!url && !fData && !fName) return;
+        const key = `${url}|${fName}|${cleanCellStr(a.invoiceNumber)}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        const labelParts = [
+          a.invoiceNumber ? `Inv: ${a.invoiceNumber}` : null,
+          fName || 'Drive Invoice',
+          a.vendorName ? `(${a.vendorName})` : null,
+          `[from ${a.assetTag}]`
+        ].filter(Boolean);
+        options.push(`<option value="${escapeHtml(a.id)}">${escapeHtml(labelParts.join(' • '))}</option>`);
+      });
+      sel.innerHTML = `<option value="">-- Select an existing invoice to reuse --</option>` + options.join('');
+    }
+
+    function updateInvoiceCurrentBar() {
+      const bar = document.getElementById('asset-invoice-current-bar');
+      const label = document.getElementById('asset-invoice-current-label');
+      if (!bar || !label) return;
+      const url = cleanCellStr(document.getElementById('asset-invoice-url')?.value);
+      const fName = cleanCellStr(document.getElementById('asset-invoice-file-name')?.value);
+      const fData = cleanCellStr(document.getElementById('asset-invoice-file-data')?.value);
+      if (url || fName || fData) {
+        label.textContent = fName || 'Google Drive Invoice';
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
     }
 
     function isComputeCategory(category) {
@@ -3631,6 +3846,7 @@ function doPost(e) {
     function renderSettings() {
       const catQ = cleanCellStr(document.getElementById('settings-cat-search')?.value).toLowerCase();
       const locQ = cleanCellStr(document.getElementById('settings-loc-search')?.value).toLowerCase();
+      const statusQ = cleanCellStr(document.getElementById('settings-status-search')?.value).toLowerCase();
 
       const catListEl = document.getElementById('settings-cat-list');
       if (catListEl) {
@@ -3658,6 +3874,20 @@ function doPost(e) {
             </div>
           </div>
         `).join('') : `<div class="p-6 text-center text-xs text-slate-400">No locations found.</div>`;
+      }
+
+      const statusListEl = document.getElementById('settings-status-list');
+      if (statusListEl) {
+        const statuses = (appState.assetStatuses || []).filter(s => !statusQ || s.toLowerCase().includes(statusQ));
+        statusListEl.innerHTML = statuses.length ? statuses.map(s => `
+          <div class="p-3 flex items-center justify-between gap-2 hover:bg-slate-50">
+            <span class="text-xs font-semibold text-slate-800">${escapeHtml(s)}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-rename-status="${escapeHtml(s)}" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-[11px] font-semibold text-slate-700">Rename</button>
+              <button type="button" data-delete-status="${escapeHtml(s)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-[11px] font-semibold">Delete</button>
+            </div>
+          </div>
+        `).join('') : `<div class="p-6 text-center text-xs text-slate-400">No statuses found.</div>`;
       }
 
       const colsGrid = document.getElementById('settings-asset-cols-grid');
@@ -3696,6 +3926,95 @@ function doPost(e) {
       };
       pendingItAssetLogs.set(entry.id, entry);
       appState.itAssetLogs.unshift(entry);
+    }
+
+    async function deleteDriveAssetFolder(assetTag) {
+      const tag = cleanCellStr(assetTag);
+      const url = cleanCellStr(appState.gsheetsUrl || DEFAULT_GSHEETS_WEBAPP_URL);
+      if (!tag || !url) return;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'deleteAssetFolder', assetTag: tag })
+        });
+      } catch (err) {
+        console.warn('deleteAssetFolder failed:', err);
+      }
+    }
+
+    async function fetchInvoiceLinkFromDrive(assetTag) {
+      const tag = cleanCellStr(assetTag);
+      const url = cleanCellStr(appState.gsheetsUrl || DEFAULT_GSHEETS_WEBAPP_URL);
+      if (!tag || !url) return null;
+      try {
+        const res = await fetch(`${url}?action=getInvoiceLink&assetTag=${encodeURIComponent(tag)}&t=${Date.now()}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data && data.ok && data.fileUrl ? data : null;
+      } catch (err) {
+        console.warn('getInvoiceLink failed:', err);
+        return null;
+      }
+    }
+
+    async function uploadInvoiceToDrive(file, assetTag, assetId) {
+      const statusEl = document.getElementById('asset-invoice-upload-status');
+      if (statusEl) {
+        statusEl.textContent = 'Uploading to Drive...';
+        statusEl.className = 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700';
+        statusEl.classList.remove('hidden');
+      }
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const dataUrl = String(reader.result || '');
+          document.getElementById('asset-invoice-file-name').value = file.name;
+          if (file.size <= 45 * 1024) {
+            document.getElementById('asset-invoice-file-data').value = dataUrl;
+          } else {
+            document.getElementById('asset-invoice-file-data').value = '';
+          }
+          updateInvoiceCurrentBar();
+          const url = cleanCellStr(appState.gsheetsUrl || DEFAULT_GSHEETS_WEBAPP_URL);
+          if (!url) {
+            if (statusEl) { statusEl.textContent = 'Saved locally'; statusEl.className = 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700'; }
+            resolve(null);
+            return;
+          }
+          try {
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'uploadInvoice',
+                assetId: assetId || '',
+                assetTag: cleanCellStr(assetTag),
+                fileName: file.name,
+                mimeType: file.type || 'application/pdf',
+                fileData: dataUrl
+              })
+            });
+            const data = await res.json();
+            if (data && data.ok && data.fileUrl) {
+              document.getElementById('asset-invoice-url').value = data.fileUrl;
+              document.getElementById('asset-invoice-file-name').value = data.fileName || file.name;
+              updateInvoiceCurrentBar();
+              if (statusEl) { statusEl.textContent = 'Uploaded to Drive'; statusEl.className = 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700'; }
+              showToast('Invoice uploaded to Google Drive subfolder!', 'success');
+              resolve(data);
+              return;
+            }
+          } catch (_) {
+            // Fallback: Drive upload may still succeed behind opaque redirect; lookup by Asset Tag when downloading
+            if (statusEl) { statusEl.textContent = 'Sent to Drive'; statusEl.className = 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700'; }
+            showToast('Invoice sent to Google Drive.', 'info');
+          }
+          resolve(null);
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     function renderItAssets() {
@@ -3786,7 +4105,27 @@ function doPost(e) {
       if (!isSuperUser()) { showToast('Access restricted to Admin accounts.', 'warning'); return; }
       populateAssetDropdowns();
       document.getElementById('asset-edit-id').value = '';
+      document.getElementById('asset-invoice-url').value = '';
+      document.getElementById('asset-invoice-file-name').value = '';
+      document.getElementById('asset-invoice-file-data').value = '';
       document.getElementById('it-asset-form').reset();
+      document.getElementById('asset-invoice-upload-status')?.classList.add('hidden');
+      populateReuseInvoiceDropdown('');
+      updateInvoiceCurrentBar();
+
+      // Auto-fill Purchase Date from last saved date if "Use Last" is checked
+      const useLastChk = document.getElementById('asset-purchase-use-last');
+      const lastDate = localStorage.getItem(LAST_PURCHASE_DATE_KEY) || '';
+      if (useLastChk && useLastChk.checked && lastDate) {
+        const pd = document.getElementById('asset-purchase-date');
+        if (pd) pd.value = lastDate;
+        const sameChk = document.getElementById('asset-warranty-same-as-purchase');
+        if (sameChk && sameChk.checked) {
+          const ws = document.getElementById('asset-warranty-start');
+          if (ws) ws.value = lastDate;
+        }
+      }
+
       updateAssetSpecFieldsVisibility();
       document.getElementById('it-asset-form-title').textContent = 'Add Asset';
       document.getElementById('it-asset-submit-btn').innerHTML = '<i data-lucide="plus-circle" class="w-4 h-4"></i><span>Save IT Asset</span>';
@@ -3808,7 +4147,7 @@ function doPost(e) {
       updateAssetSpecFieldsVisibility();
       document.getElementById('asset-model').value = asset.model || '';
       document.getElementById('asset-assigned-to').value = asset.assignedTo || '';
-      document.getElementById('asset-status').value = asset.status || 'In Stock';
+      document.getElementById('asset-status').value = asset.status || appState.assetStatuses[0] || 'In Stock';
       document.getElementById('asset-location').value = asset.location || appState.assetLocations[0] || 'New Delhi HQ';
       document.getElementById('asset-ram').value = asset.ram || '16 GB';
       document.getElementById('asset-ssd').value = asset.ssd || '512 GB SSD';
@@ -3818,6 +4157,13 @@ function doPost(e) {
       document.getElementById('asset-purchase-date').value = cleanDateStr(asset.purchaseDate);
       document.getElementById('asset-invoice-number').value = asset.invoiceNumber || '';
       document.getElementById('asset-vendor-name').value = asset.vendorName || '';
+      document.getElementById('asset-invoice-url').value = asset.invoiceUrl || '';
+      document.getElementById('asset-invoice-file-name').value = asset.invoiceFileName || '';
+      document.getElementById('asset-invoice-file-data').value = asset.invoiceFileData || '';
+      document.getElementById('asset-invoice-file-input').value = '';
+      document.getElementById('asset-invoice-upload-status')?.classList.add('hidden');
+      populateReuseInvoiceDropdown(asset.id);
+      updateInvoiceCurrentBar();
       document.getElementById('asset-warranty-start').value = cleanDateStr(asset.warrantyStart);
       document.getElementById('asset-warranty-end').value = cleanDateStr(asset.warrantyEnd);
       const sameChk = document.getElementById('asset-warranty-same-as-purchase');
@@ -3849,6 +4195,18 @@ function doPost(e) {
       if (ackBtn) ackBtn.dataset.assetId = asset.id;
       if (editBtn) { editBtn.dataset.assetId = asset.id; editBtn.classList.toggle('hidden', !isSuperUser()); }
       if (delBtn) { delBtn.dataset.assetId = asset.id; delBtn.classList.toggle('hidden', !isSuperUser()); }
+
+      // Always show Download Invoice button in bottom action bar (no View Invoice / no Attach Invoice)
+      const invActions = document.getElementById('asset-detail-invoice-actions');
+      if (invActions) {
+        invActions.innerHTML = `
+          <button id="asset-detail-download-invoice-btn" type="button" data-asset-id="${escapeHtml(asset.id)}"
+            class="px-3.5 py-2 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download Invoice</span>
+          </button>
+        `;
+      }
 
       const ackSt = cleanCellStr(asset.ackStatus) || 'Not Sent';
       const ackBadge = ackSt === 'Acknowledged' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : ackSt === 'Pending' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-slate-100 text-slate-600 border-slate-200';
@@ -4628,7 +4986,6 @@ function doPost(e) {
           return;
         }
 
-        // Clear all local state arrays & maps
         appState.employees = [];
         appState.employeeEmails = {};
         appState.programmes = [];
@@ -4639,7 +4996,6 @@ function doPost(e) {
         appState.monthlyImportHistory = {};
         appState.notifications = [];
 
-        // Clear pending/deleted sync queues
         deletedEmployees.clear();
         deletedAllocationIds.clear();
         deletedItAssetIds.clear();
@@ -4966,9 +5322,10 @@ function doPost(e) {
         showToast(`Imported ${updated} employee email(s).`, 'success');
       });
 
-      // Custom Categories, Locations & Column Visibility Settings
+      // Custom Categories, Locations, Statuses & Column Visibility Settings
       document.getElementById('settings-cat-search')?.addEventListener('input', renderSettings);
       document.getElementById('settings-loc-search')?.addEventListener('input', renderSettings);
+      document.getElementById('settings-status-search')?.addEventListener('input', renderSettings);
       document.getElementById('settings-cols-reset-btn')?.addEventListener('click', () => {
         appState.assetVisibleColumns = [...DEFAULT_VISIBLE_ASSET_COLS];
         saveLocalState();
@@ -5016,6 +5373,17 @@ function doPost(e) {
         commitStateChange(true); renderSettings();
         showToast(`Location "${val}" added.`, 'success');
       });
+      document.getElementById('add-status-form')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const val = cleanCellStr(document.getElementById('new-status-input').value);
+        if (!val || appState.assetStatuses.includes(val)) return;
+        deletedAssetStatuses.delete(val);
+        pendingAssetStatuses.add(val);
+        appState.assetStatuses.push(val);
+        document.getElementById('new-status-input').value = '';
+        commitStateChange(true); renderSettings();
+        showToast(`Status "${val}" added.`, 'success');
+      });
       document.getElementById('edit-setting-item-form')?.addEventListener('submit', e => {
         e.preventDefault();
         const type = document.getElementById('edit-setting-type').value;
@@ -5029,20 +5397,90 @@ function doPost(e) {
           pendingAssetCategories.add(newVal);
           appState.assetCategories = appState.assetCategories.map(c => c === oldVal ? newVal : c);
           appState.itAssets.forEach(a => { if (a.category === oldVal) a.category = newVal; });
-        } else {
+        } else if (type === 'location') {
           deletedAssetLocations.add(oldVal);
           pendingAssetLocations.delete(oldVal);
           deletedAssetLocations.delete(newVal);
           pendingAssetLocations.add(newVal);
           appState.assetLocations = appState.assetLocations.map(l => l === oldVal ? newVal : l);
           appState.itAssets.forEach(a => { if (a.location === oldVal) a.location = newVal; });
+        } else if (type === 'status') {
+          deletedAssetStatuses.add(oldVal);
+          pendingAssetStatuses.delete(oldVal);
+          deletedAssetStatuses.delete(newVal);
+          pendingAssetStatuses.add(newVal);
+          appState.assetStatuses = appState.assetStatuses.map(s => s === oldVal ? newVal : s);
+          appState.itAssets.forEach(a => { if (a.status === oldVal) a.status = newVal; });
         }
         closeAllModals(); commitStateChange(true); renderSettings();
         showToast(`Renamed "${oldVal}" to "${newVal}".`, 'success');
       });
 
+      // Invoice Reuse, Upload, and Remove Handlers
+      document.getElementById('asset-reuse-invoice-select')?.addEventListener('change', e => {
+        const srcId = e.target.value;
+        if (!srcId) return;
+        const srcAsset = appState.itAssets.find(a => a.id === srcId);
+        if (!srcAsset) return;
+        document.getElementById('asset-invoice-url').value = srcAsset.invoiceUrl || '';
+        document.getElementById('asset-invoice-file-name').value = srcAsset.invoiceFileName || '';
+        document.getElementById('asset-invoice-file-data').value = srcAsset.invoiceFileData || '';
+        const invNumInp = document.getElementById('asset-invoice-number');
+        const vendorInp = document.getElementById('asset-vendor-name');
+        if (invNumInp && !invNumInp.value && srcAsset.invoiceNumber) invNumInp.value = srcAsset.invoiceNumber;
+        if (vendorInp && !vendorInp.value && srcAsset.vendorName) vendorInp.value = srcAsset.vendorName;
+        updateInvoiceCurrentBar();
+        showToast(`Reused invoice from ${srcAsset.assetTag}.`, 'success');
+      });
+
+      document.getElementById('asset-invoice-file-input')?.addEventListener('change', async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const assetTag = cleanCellStr(document.getElementById('asset-tag').value);
+        const assetId = cleanCellStr(document.getElementById('asset-edit-id').value);
+        await uploadInvoiceToDrive(file, assetTag, assetId);
+      });
+
+      document.getElementById('asset-invoice-remove-btn')?.addEventListener('click', async () => {
+        const tag = cleanCellStr(document.getElementById('asset-tag').value);
+        document.getElementById('asset-invoice-url').value = '';
+        document.getElementById('asset-invoice-file-name').value = '';
+        document.getElementById('asset-invoice-file-data').value = '';
+        document.getElementById('asset-invoice-file-input').value = '';
+        document.getElementById('asset-reuse-invoice-select').value = '';
+        document.getElementById('asset-invoice-upload-status')?.classList.add('hidden');
+        updateInvoiceCurrentBar();
+        if (tag) {
+          await deleteDriveAssetFolder(tag);
+        }
+        showToast('Invoice removed (and Drive folder trashed if present). Save asset to update sheet.', 'info');
+      });
+
       // IT Asset Form & Inbuilt Email Client Events
       document.getElementById('asset-category')?.addEventListener('change', updateAssetSpecFieldsVisibility);
+      const assetTagInp = document.getElementById('asset-tag');
+      const assetTagDupErr = document.getElementById('asset-tag-dup-error');
+      const checkDuplicateAssetTag = () => {
+        const tag = cleanCellStr(assetTagInp?.value).toLowerCase();
+        const editId = cleanCellStr(document.getElementById('asset-edit-id')?.value);
+        if (!tag) {
+          assetTagDupErr?.classList.add('hidden');
+          assetTagInp?.classList.remove('border-rose-500', 'focus:border-rose-500');
+          return false;
+        }
+        const exists = (appState.itAssets || []).some(
+          a => a.id !== editId && cleanCellStr(a.assetTag).toLowerCase() === tag
+        );
+        if (exists) {
+          assetTagDupErr?.classList.remove('hidden');
+          assetTagInp?.classList.add('border-rose-500', 'focus:border-rose-500');
+          return true;
+        }
+        assetTagDupErr?.classList.add('hidden');
+        assetTagInp?.classList.remove('border-rose-500', 'focus:border-rose-500');
+        return false;
+      };
+      assetTagInp?.addEventListener('input', checkDuplicateAssetTag);
       const warrantySameChk = document.getElementById('asset-warranty-same-as-purchase');
       const purchaseDateInp = document.getElementById('asset-purchase-date');
       const warrantyStartInp = document.getElementById('asset-warranty-start');
@@ -5067,10 +5505,18 @@ function doPost(e) {
       document.getElementById('it-asset-form')?.addEventListener('submit', e => {
         e.preventDefault();
         if (!isSuperUser()) return;
+        const enteredTag = cleanCellStr(document.getElementById('asset-tag').value);
+        if (checkDuplicateAssetTag()) {
+          showToast(`Asset Tag "${enteredTag}" already exists!`, 'error');
+          assetTagInp?.focus();
+          return;
+        }
         const editId = cleanCellStr(document.getElementById('asset-edit-id').value);
         const prev = editId ? appState.itAssets.find(a => a.id === editId) : null;
         const selectedCategory = cleanCellStr(document.getElementById('asset-category').value) || 'Laptop';
         const hasSpecs = isComputeCategory(selectedCategory);
+        const pDateVal = cleanDateStr(document.getElementById('asset-purchase-date').value);
+        if (pDateVal) localStorage.setItem(LAST_PURCHASE_DATE_KEY, pDateVal);
         const assetData = {
           id: editId || generateId('asset'),
           assetTag: cleanCellStr(document.getElementById('asset-tag').value),
@@ -5085,9 +5531,12 @@ function doPost(e) {
           processor: hasSpecs ? cleanCellStr(document.getElementById('asset-processor').value) : 'N/A',
           price: parseHoursValue(document.getElementById('asset-price').value),
           currency: cleanCellStr(document.getElementById('asset-currency').value) || 'INR',
-          purchaseDate: cleanDateStr(document.getElementById('asset-purchase-date').value),
+          purchaseDate: pDateVal,
           invoiceNumber: cleanCellStr(document.getElementById('asset-invoice-number').value),
           vendorName: cleanCellStr(document.getElementById('asset-vendor-name').value),
+          invoiceUrl: cleanCellStr(document.getElementById('asset-invoice-url').value),
+          invoiceFileName: cleanCellStr(document.getElementById('asset-invoice-file-name').value),
+          invoiceFileData: cleanCellStr(document.getElementById('asset-invoice-file-data').value),
           warrantyStart: cleanDateStr(document.getElementById('asset-warranty-start').value),
           warrantyEnd: cleanDateStr(document.getElementById('asset-warranty-end').value),
           remarks: cleanCellStr(document.getElementById('asset-remarks').value),
@@ -5162,7 +5611,7 @@ function doPost(e) {
           `).join('');
         }
       });
-      document.getElementById('asset-detail-del-btn')?.addEventListener('click', e => {
+      document.getElementById('asset-detail-del-btn')?.addEventListener('click', async e => {
         if (!isSuperUser()) return;
         const id = e.currentTarget.dataset.assetId;
         const asset = appState.itAssets.find(a => a.id === id);
@@ -5170,8 +5619,11 @@ function doPost(e) {
         deletedItAssetIds.add(id); pendingItAssets.delete(id);
         appState.itAssets = appState.itAssets.filter(a => a.id !== id);
         logItAssetAction(asset, 'Removed', `Removed ${asset.category} (${asset.model}) from inventory`);
+        if (asset.assetTag) {
+          await deleteDriveAssetFolder(asset.assetTag);
+        }
         closeAllModals(); commitStateChange(true);
-        showToast(`IT Asset "${asset.assetTag}" removed.`, 'success');
+        showToast(`IT Asset "${asset.assetTag}" removed (Drive invoice folder trashed).`, 'success');
       });
 
       // Acknowledgement Status Change inside Asset Details Modal
@@ -5260,8 +5712,41 @@ function doPost(e) {
       });
 
       // Delegated Click Handlers
-      document.addEventListener('click', e => {
+      document.addEventListener('click', async e => {
         if (e.target.closest('.close-modal-btn') || e.target.id === 'modal-backdrop') { closeAllModals(); return; }
+        const dlInvBtn = e.target.closest('#asset-detail-download-invoice-btn');
+        if (dlInvBtn) {
+          const asset = appState.itAssets.find(a => a.id === dlInvBtn.dataset.assetId);
+          if (!asset) return;
+          if (asset.invoiceFileData) {
+            const a = document.createElement('a');
+            a.href = asset.invoiceFileData;
+            a.download = asset.invoiceFileName || `${asset.assetTag}_invoice.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast('Downloading invoice...', 'success');
+            return;
+          }
+          if (asset.invoiceUrl) {
+            window.open(asset.invoiceUrl, '_blank', 'noopener');
+            return;
+          }
+          if (asset.assetTag) {
+            showToast('Searching Google Drive for invoice...', 'info');
+            const found = await fetchInvoiceLinkFromDrive(asset.assetTag);
+            if (found && found.fileUrl) {
+              asset.invoiceUrl = found.fileUrl;
+              if (found.fileName) asset.invoiceFileName = found.fileName;
+              pendingItAssets.set(asset.id, asset);
+              commitStateChange(true);
+              window.open(found.fileUrl, '_blank', 'noopener');
+              return;
+            }
+          }
+          showToast('No invoice attached for this asset yet.', 'info');
+          return;
+        }
         const dashPick = e.target.closest('[data-pick-dash-emp]');
         if (dashPick) { dashSearchInput.value = dashPick.dataset.pickDashEmp; dashSuggestions.classList.add('hidden'); renderDashboard(); return; }
         const destProgPick = e.target.closest('[data-pick-dest-prog]');
@@ -5323,6 +5808,22 @@ function doPost(e) {
           deletedAssetLocations.add(val);
           pendingAssetLocations.delete(val);
           appState.assetLocations = appState.assetLocations.filter(l => l !== val);
+          commitStateChange(true); renderSettings(); return;
+        }
+        const renStatus = e.target.closest('[data-rename-status]');
+        if (renStatus) {
+          document.getElementById('edit-setting-modal-title').textContent = 'Rename IT Asset Status';
+          document.getElementById('edit-setting-type').value = 'status';
+          document.getElementById('edit-setting-old-val').value = renStatus.dataset.renameStatus;
+          document.getElementById('edit-setting-new-val').value = renStatus.dataset.renameStatus;
+          openModal('modal-edit-setting-item'); return;
+        }
+        const delStatus = e.target.closest('[data-delete-status]');
+        if (delStatus) {
+          const val = delStatus.dataset.deleteStatus;
+          deletedAssetStatuses.add(val);
+          pendingAssetStatuses.delete(val);
+          appState.assetStatuses = appState.assetStatuses.filter(s => s !== val);
           commitStateChange(true); renderSettings(); return;
         }
         const renEmpBtn = e.target.closest('[data-rename-emp]');
